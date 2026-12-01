@@ -15,7 +15,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = f2e467c7dfad1a19a00f1215aa958db32d052ce8
+          test "$(git rev-parse HEAD)" = 55f903f3ed14ad2a0c5ef96cec4a0fada12fe366
           git fetch --no-tags https://github.com/pavankumar-chandankar/Automated-Focus-Enhancing-Companion.git b1ba43f6ead03db94bf5da531ed7e5000d4d4963
           test "$(git rev-parse FETCH_HEAD^{tree})" = 56be36c1f87a465910adae6911780adb84fd9b95
           git read-tree --reset -u FETCH_HEAD
