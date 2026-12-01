@@ -1,0 +1,27 @@
+name: Import original project snapshot
+on:
+  push:
+    branches: [temporary-import-original-snapshot]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Import verified original Git tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = f2e467c7dfad1a19a00f1215aa958db32d052ce8
+          git fetch --no-tags https://github.com/pavankumar-chandankar/Automated-Focus-Enhancing-Companion.git b1ba43f6ead03db94bf5da531ed7e5000d4d4963
+          test "$(git rev-parse FETCH_HEAD^{tree})" = 56be36c1f87a465910adae6911780adb84fd9b95
+          git read-tree --reset -u FETCH_HEAD
+          test "$(git write-tree)" = 56be36c1f87a465910adae6911780adb84fd9b95
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import original project files"
+          git push origin HEAD:main
+          git push origin --delete temporary-import-original-snapshot
